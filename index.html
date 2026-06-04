@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPC Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <div class="ambient-glow" id="ambient-glow"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>IPC Simulator</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-mode="pipes" id="btn-pipes">
+                    <span class="icon">🔗</span>
+                    <span class="label">Pipes</span>
+                </button>
+                <button class="nav-item" data-mode="shared-memory" id="btn-shm">
+                    <span class="icon">🧠</span>
+                    <span class="label">Shared Memory</span>
+                </button>
+                <button class="nav-item" data-mode="message-queues" id="btn-mq">
+                    <span class="icon">📨</span>
+                    <span class="label">Message Queues</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-info">
+                    <h2 id="current-mode-title">Pipe Communication</h2>
+                    <p id="current-mode-desc" class="mode-description">A unidirectional data channel where bytes written by one process are read by another.</p>
+                </div>
+                <div class="status-badge">
+                    <span class="pulse"></span>
+                    Kernel Active
+                </div>
+            </header>
+
+            <section class="simulation-stage" id="simulation-stage">
+                <!-- Simulation SVG or Canvas will be injected here -->
+                <div id="simulation-canvas" class="canvas-container"></div>
+            </section>
+
+            <section class="controls-panel">
+                <div class="control-group" id="pipes-controls">
+                    <input type="text" id="pipe-input" placeholder="Enter message to pipe..." maxlength="20">
+                    <button class="btn-primary" id="btn-send-pipe">Send via Pipe</button>
+                </div>
+                <div class="control-group hidden" id="shared-memory-controls">
+                    <select id="shm-address" class="shm-select">
+                        <option value="0">0x00</option>
+                        <option value="1">0x01</option>
+                        <option value="2">0x02</option>
+                        <option value="3">0x03</option>
+                    </select>
+                    <input type="text" id="shm-input" placeholder="Write to memory..." maxlength="20">
+                    <button class="btn-primary" id="btn-write-shm">Write Block</button>
+                    <button class="btn-secondary" id="btn-read-shm">Read Block</button>
+                </div>
+                <div class="control-group hidden" id="message-queues-controls">
+                    <input type="text" id="mq-input" placeholder="Enqueue message..." maxlength="20">
+                    <button class="btn-primary" id="btn-enqueue">Enqueue</button>
+                    <button class="btn-secondary" id="btn-dequeue">Dequeue</button>
+                </div>
+            </section>
+
+            <footer class="kernel-log">
+                <div class="log-header">
+                    <div class="terminal-dots">
+                        <span class="dot dot-close"></span>
+                        <span class="dot dot-minimize"></span>
+                        <span class="dot dot-expand"></span>
+                    </div>
+                    <h3>Kernel Event Log</h3>
+                    <button id="clear-log">Clear</button>
+                </div>
+                <div class="log-content" id="log-content">
+                    <div class="log-entry system">System initialized. IPC components ready.</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
